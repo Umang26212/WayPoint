@@ -1,142 +1,1487 @@
 <% layout("/layouts/boilerplate") %>
-  <div class="row mt-3">
-    <div class="col-8 offset-3">
+
+  <style>
+    /* =========================================================
+     WAYPOINT — PREMIUM LISTING SHOW PAGE
+     ========================================================= */
+
+    .listing-show-page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+      color: #222;
+    }
+
+    /* ---------- Header ---------- */
+
+    .listing-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #717171;
+      margin-bottom: 9px;
+    }
+
+    .listing-eyebrow i {
+      color: #fe424d;
+    }
+
+    .listing-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin: 0 0 13px;
+      color: #1f1f1f;
+    }
+
+    .listing-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 25px;
+      color: #555;
+      font-size: 0.96rem;
+    }
+
+    .listing-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .listing-meta-item i {
+      color: #555;
+    }
+
+    .listing-rating {
+      font-weight: 700;
+      color: #222;
+    }
+
+    .listing-rating i {
+      color: #ff385c;
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      background: #999;
+      border-radius: 50%;
+    }
+
+    /* ---------- Gallery ---------- */
+
+    .premium-gallery {
+      position: relative;
+      margin-bottom: 42px;
+    }
+
+    .gallery-main {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #eee;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.11);
+    }
+
+    .gallery-main .carousel-item {
+      height: 510px;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-main:hover img {
+      transform: scale(1.015);
+    }
+
+    .gallery-gradient {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 130px;
+      background: linear-gradient(to top,
+          rgba(0, 0, 0, 0.48),
+          rgba(0, 0, 0, 0));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      background: rgba(20, 20, 20, 0.72);
+      color: white;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-like {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      z-index: 5;
+      width: 45px;
+      height: 45px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .gallery-like:hover {
+      transform: scale(1.07);
+      background: white;
+    }
+
+    .gallery-like.liked {
+      color: #fe424d;
+    }
+
+    .gallery-main .carousel-control-prev,
+    .gallery-main .carousel-control-next {
+      width: 54px;
+      height: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 1;
+      z-index: 4;
+    }
+
+    .gallery-main .carousel-control-prev {
+      left: 17px;
+    }
+
+    .gallery-main .carousel-control-next {
+      right: 17px;
+    }
+
+    .gallery-main .carousel-control-prev-icon,
+    .gallery-main .carousel-control-next-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.94);
+      background-size: 42%;
+      filter: invert(1);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------- Thumbnails ---------- */
+
+    .gallery-thumbnails {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 2px 4px;
+      scrollbar-width: thin;
+    }
+
+    .gallery-thumbnail {
+      flex: 0 0 82px;
+      width: 82px;
+      height: 62px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #eee;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.2s ease;
+    }
+
+    .gallery-thumbnail:hover {
+      opacity: 1;
+    }
+
+    .gallery-thumbnail.active {
+      border-color: #222;
+      opacity: 1;
+    }
+
+    .gallery-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- Main Content ---------- */
+
+    .listing-content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.8fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    .listing-main-column {
+      min-width: 0;
+    }
+
+    .listing-side-column {
+      position: sticky;
+      top: 92px;
+    }
+
+    /* ---------- Description ---------- */
+
+    .section-title {
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 17px;
+      color: #222;
+    }
+
+    .listing-description {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #555;
+      margin: 0;
+    }
+
+    .content-section {
+      padding-bottom: 34px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* ---------- Property Facts ---------- */
+
+    .property-facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .property-fact {
+      padding: 20px 15px;
+      text-align: center;
+      border-right: 1px solid #e8e8e8;
+    }
+
+    .property-fact:last-child {
+      border-right: 0;
+    }
+
+    .property-fact i {
+      display: block;
+      font-size: 1.15rem;
+      color: #555;
+      margin-bottom: 9px;
+    }
+
+    .property-fact strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #222;
+    }
+
+    .property-fact span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: #777;
+    }
+
+    /* ---------- Amenities ---------- */
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 13px;
+      background: #f8f8f8;
+      color: #444;
+      font-size: 0.92rem;
+    }
+
+    .amenity-item i {
+      width: 25px;
+      text-align: center;
+      color: #555;
+    }
+
+    /* ---------- Trip / Price Card ---------- */
+
+    .stay-card {
+      border: 1px solid #e4e4e4;
+      border-radius: 22px;
+      background: white;
+      padding: 25px;
+      box-shadow: 0 15px 38px rgba(0, 0, 0, 0.09);
+    }
+
+    .stay-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 21px;
+    }
+
+    .stay-price {
+      color: #222;
+    }
+
+    .stay-price strong {
+      font-size: 1.65rem;
+      letter-spacing: -0.03em;
+    }
+
+    .stay-price span {
+      font-size: 0.88rem;
+      color: #666;
+    }
+
+    .stay-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #f7f7f7;
+    }
+
+    .stay-rating i {
+      color: #ff385c;
+    }
+
+    .stay-divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 19px 0;
+    }
+
+    .trip-box {
+      background: linear-gradient(145deg, #fff5f5, #fff);
+      border: 1px solid #f2dddd;
+      border-radius: 17px;
+      padding: 19px;
+    }
+
+    .trip-box-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 7px;
+    }
+
+    .trip-box-label i {
+      color: #fe424d;
+    }
+
+    .trip-box p {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .trip-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      background: #222;
+      color: white;
+      font-size: 0.91rem;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .trip-btn:hover {
+      background: #fe424d;
+      transform: translateY(-1px);
+      color: white;
+    }
+
+    .stay-note {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      color: #777;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      margin-top: 16px;
+    }
+
+    .stay-note i {
+      margin-top: 2px;
+    }
+
+    /* ---------- Owner Actions ---------- */
+
+    .owner-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .owner-actions form {
+      flex: 1;
+    }
+
+    .owner-actions .btn {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* ---------- Reviews ---------- */
+
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: #f7f7f7;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .reviews-summary i {
+      color: #ff385c;
+    }
+
+    .review-form-card {
+      background: #fafafa;
+      border: 1px solid #e8e8e8;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+
+    .review-form-card label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .review-form-card textarea,
+    .review-form-card select {
+      border-radius: 10px;
+      border-color: #ddd;
+    }
+
+    .review-form-card textarea:focus,
+    .review-form-card select:focus {
+      border-color: #999;
+      box-shadow: none;
+    }
+
+    .review-submit {
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 600;
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .review-card {
+      border: 1px solid #e7e7e7;
+      border-radius: 17px;
+      padding: 20px;
+      background: white;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 11px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #222;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .review-author strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .review-stars {
+      color: #ff385c;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .review-comment {
+      color: #555;
+      line-height: 1.65;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .review-delete {
+      border: 0;
+      background: transparent;
+      color: #999;
+      font-size: 0.78rem;
+      padding: 3px 5px;
+    }
+
+    .review-delete:hover {
+      color: #dc3545;
+    }
+
+    /* ---------- Map ---------- */
+
+    .map-card {
+      overflow: hidden;
+      border: 1px solid #e4e4e4;
+      border-radius: 20px;
+      background: white;
+    }
+
+    .map-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .map-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .map-header p {
+      color: #777;
+      font-size: 0.8rem;
+      margin: 0;
+    }
+
+    #map {
+      width: 100%;
+      height: 360px;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 900px) {
+      .listing-content-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .listing-side-column {
+        position: static;
+        order: -1;
+      }
+
+      .stay-card {
+        max-width: none;
+      }
+
+      .gallery-main .carousel-item {
+        height: 430px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .listing-show-page {
+        padding: 20px 12px 50px;
+      }
+
+      .listing-title {
+        font-size: 1.85rem;
+      }
+
+      .listing-meta {
+        font-size: 0.87rem;
+        gap: 8px 12px;
+        margin-bottom: 18px;
+      }
+
+      .premium-gallery {
+        margin-left: -12px;
+        margin-right: -12px;
+        margin-bottom: 30px;
+      }
+
+      .gallery-main {
+        border-radius: 0;
+      }
+
+      .gallery-main .carousel-item {
+        height: 330px;
+      }
+
+      .gallery-thumbnails {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .gallery-like {
+        right: 15px;
+        top: 15px;
+      }
+
+      .gallery-counter {
+        right: 15px;
+        bottom: 15px;
+      }
+
+      .property-facts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .property-fact:nth-child(2) {
+        border-right: 0;
+      }
+
+      .property-fact:nth-child(-n + 2) {
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .amenities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stay-card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .reviews-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .owner-actions {
+        flex-direction: column;
+      }
+
+      #map {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .gallery-main .carousel-item {
+        height: 285px;
+      }
+
+      .gallery-thumbnail {
+        flex-basis: 70px;
+        width: 70px;
+        height: 54px;
+      }
+
+      .listing-meta .meta-dot {
+        display: none;
+      }
+    }
+  </style>
 
 
-      <h3>
-        <%= listing.title %>
-      </h3>
+  <div class="listing-show-page">
+
+    <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+    <div class="listing-eyebrow">
+      <i class="fa-solid fa-location-dot"></i>
+      WayPoint Stay
     </div>
-    <div class="card col-6 offset-3 show-card listing-card">
 
-      <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
-      <div class="card-body">
-        <p class="card-text">Owned by @<i>
-            <%= listing.owner.username %>
-          </i></p>
+    <h1 class="listing-title">
+      <%= listing.title %>
+    </h1>
 
-        <p class="card-text">
-          <%= listing.description %>
-        </p>
-        <p class="card-text">&#8377; <%= listing.price.toLocaleString("en-IN") %>
-        </p>
-        <p class="card-text">
-          <%= listing.location %>
-        </p>
-        <p class="card-text">
-          <%= listing.country %>
-        </p>
+    <div class="listing-meta">
+
+      <span class="listing-meta-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <%= listing.location %>, <%= listing.country %>
+      </span>
 
 
-      </div>
+
+      <% if (listing.reviews && listing.reviews.length) { %>
+        <span>
+          <%= listing.reviews.length %>
+            <%= listing.reviews.length===1 ? "review" : "reviews" %>
+        </span>
+        <% } %>
+
     </div>
 
 
+    <!-- =====================================================
+       PREMIUM IMAGE GALLERY
+       ===================================================== -->
 
-    <br />
+    <% let listingImages=[]; if (listing.images && listing.images.length) { listingImages=listing.images; } else if
+      (listing.image && listing.image.url) { listingImages=[listing.image]; } %>
 
-    <% if(currUser && listing.owner._id.equals(currUser._id)) {%>
+      <div class="premium-gallery">
 
-      <div class="btns">
-        <a href="/listings/<%= listing._id %>/edit " class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
+        <div id="listingGallery" class="carousel slide gallery-main" data-bs-ride="false">
 
-        <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
-          <button class="btn btn-dark  offset-5">Delete</button>
-        </form>
-      </div>
-      <% } %>
+          <div class="carousel-inner">
 
-        <div class="col-8 offset-3 mb-3">
-          
-          <% if(currUser) {%>
-            </hr>
-            <h4>Leave a Review</h4>
-            <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+            <% if (listingImages.length> 0) { %>
+
+              <% listingImages.forEach((img, index)=> { %>
+
+                <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+
+                  <img src="<%= img.url %>" alt="<%= listing.title %> - photo <%= index + 1 %>">
+
+                </div>
+
+                <% }) %>
+
+                  <% } else { %>
+
+                    <div class="carousel-item active">
+                      <img src="/images/default-listing.jpg" alt="WayPoint listing">
+                    </div>
+
+                    <% } %>
+
+          </div>
 
 
-              <div class="mb-3 mt-3">
-                <label for="rating" class="form-label">Rating</label>
+          <% if (listingImages.length> 1) { %>
 
-                <fieldset class="starability-slot">
+            <button class="carousel-control-prev" type="button" data-bs-target="#listingGallery" data-bs-slide="prev"
+              aria-label="Previous image">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
 
-                  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked
-                    aria-label="No rating." />
-                  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
-                  <label for="first-rate1" title="Terrible">1 star</label>
-                  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
-                  <label for="first-rate2" title="Not good">2 stars</label>
-                  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
-                  <label for="first-rate3" title="Average">3 stars</label>
-                  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
-                  <label for="first-rate4" title="Very good">4 stars</label>
-                  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
-                  <label for="first-rate5" title="Amazing">5 stars</label>
-                </fieldset>
-              </div>
+            <button class="carousel-control-next" type="button" data-bs-target="#listingGallery" data-bs-slide="next"
+              aria-label="Next image">
+              <span class="carousel-control-next-icon"></span>
+            </button>
 
-              <div class="mb-3 mt-3">
-                <label for="comment" class="form-label">Comments</label>
-                <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"
-                  required></textarea>
-                <div class="invalid-feedback">Please add some comments for review</div>
-
-              </div>
-              <button class="btn btn-outline-dark">Submit</button>
-            </form>
-            <hr>
             <% } %>
 
 
+              <div class="gallery-gradient"></div>
 
-              <% if(listing.reviews.length > 0)  {  %>
-                <div class="row">
-                  <p><b>All Reviews</b></p>
-                  <% for(review of listing.reviews) { %>
-                    <div class="card col-5 ms-3 mb-3">
-                      <div class="card-body">
-                        <h5 class="card-title">@<%= review.author.username %>
-                        </h5>
-                        <p class="card-text">
+              <% if (currUser) { %>
+
+                <button type="button"
+                  class="gallery-like <%= listing.likes && listing.likes.some(id => id.toString() === currUser._id.toString()) ? 'liked' : '' %>"
+                  id="likeButton" data-listing-id="<%= listing._id %>" aria-label="Like listing">
+
+                  <i class="<%= listing.likes && listing.likes.some(id => id.toString() === currUser._id.toString())
+              ? 'fa-solid'
+              : 'fa-regular' %> fa-heart"></i>
+
+                </button>
+
+                <% } %>
+
+
+                  <div class="gallery-counter">
+                    <i class="fa-regular fa-images"></i>
+
+                    <span id="galleryCurrent">1</span>
+                    /
+                    <span>
+                      <%= Math.max(listingImages.length, 1) %>
+                    </span>
+                  </div>
+
+        </div>
+
+
+        <% if (listingImages.length> 1) { %>
+
+          <div class="gallery-thumbnails">
+
+            <% listingImages.forEach((img, index)=> { %>
+
+              <button type="button" class="gallery-thumbnail <%= index === 0 ? 'active' : '' %>"
+                data-bs-target="#listingGallery" data-bs-slide-to="<%= index %>"
+                aria-label="View image <%= index + 1 %>">
+
+                <img src="<%= img.url %>" alt="Thumbnail <%= index + 1 %>">
+
+              </button>
+
+              <% }) %>
+
+          </div>
+
+          <% } %>
+
+      </div>
+
+
+      <!-- =====================================================
+       MAIN TWO-COLUMN CONTENT
+       ===================================================== -->
+
+      <div class="listing-content-grid">
+
+
+        <!-- ===================================================
+         LEFT COLUMN
+         =================================================== -->
+
+        <main class="listing-main-column">
+
+
+          <!-- DESCRIPTION -->
+
+          <section class="content-section">
+
+            <h2 class="section-title">
+              About this place
+            </h2>
+
+            <p class="listing-description">
+              <%= listing.description %>
+            </p>
+
+          </section>
+
+
+          <!-- PROPERTY FACTS -->
+
+          <section class="content-section">
+
+            <h2 class="section-title">
+              Property details
+            </h2>
+
+            <div class="property-facts">
+
+              <div class="property-fact">
+                <i class="fa-solid fa-house"></i>
+                <strong>
+                  <%= listing.propertyType %>
+                </strong>
+                <span>Property type</span>
+              </div>
+
+              <div class="property-fact">
+                <i class="fa-solid fa-user-group"></i>
+                <strong>
+                  <%= listing.guests %>
+                </strong>
+                <span>Guests</span>
+              </div>
+
+              <div class="property-fact">
+                <i class="fa-solid fa-bed"></i>
+                <strong>
+                  <%= listing.bedrooms %>
+                </strong>
+                <span>Bedrooms</span>
+              </div>
+
+              <div class="property-fact">
+                <i class="fa-solid fa-bath"></i>
+                <strong>
+                  <%= listing.bathrooms %>
+                </strong>
+                <span>Bathrooms</span>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- AMENITIES -->
+
+          <section class="content-section">
+
+            <h2 class="section-title">
+              What this place offers
+            </h2>
+
+            <% if (listing.amenities && listing.amenities.length> 0) { %>
+
+              <div class="amenities-grid">
+
+                <% listing.amenities.forEach((amenity)=> { %>
+
+                  <div class="amenity-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+                      <%= amenity %>
+                    </span>
+
+                  </div>
+
+                  <% }) %>
+
+              </div>
+
+              <% } else { %>
+
+                <p class="text-muted">
+                  No amenities have been added yet.
+                </p>
+
+                <% } %>
+
+          </section>
+
+
+          <!-- REVIEWS -->
+
+          <section class="content-section" id="reviews">
+
+            <div class="reviews-header">
+
+              <h2 class="section-title mb-0">
+                Guest reviews
+              </h2>
+
+              <div class="reviews-summary">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>
+                  <%= listing.rating %>
+                </span>
+
+                <% if (listing.reviews && listing.reviews.length) { %>
+
+                  <span>
+                    · <%= listing.reviews.length %>
+                      <%= listing.reviews.length===1 ? "review" : "reviews" %>
+                  </span>
+
+                  <% } %>
+
+              </div>
+
+            </div>
+
+
+            <% if (currUser) { %>
+
+              <div class="review-form-card">
+
+                <form action="/listings/<%= listing._id %>/reviews" method="POST">
+
+                  <div class="mb-3">
+
+                    <label for="rating">
+                      Rating
+                    </label>
+
+                    <select class="form-select" id="rating" name="review[rating]" required>
+                      <option value="">Choose a rating</option>
+                      <option value="5">★★★★★ — Excellent</option>
+                      <option value="4">★★★★☆ — Very good</option>
+                      <option value="3">★★★☆☆ — Good</option>
+                      <option value="2">★★☆☆☆ — Fair</option>
+                      <option value="1">★☆☆☆☆ — Poor</option>
+                    </select>
+
+                  </div>
+
+
+                  <div class="mb-3">
+
+                    <label for="comment">
+                      Share your experience
+                    </label>
+
+                    <textarea class="form-control" id="comment" name="review[comment]" rows="4"
+                      placeholder="What did you like about your stay?" required></textarea>
+
+                  </div>
+
+
+                  <button class="btn btn-dark review-submit" type="submit">
+                    <i class="fa-regular fa-paper-plane me-2"></i>
+                    Submit review
+                  </button>
+
+                </form>
+
+              </div>
+
+              <% } %>
+
+
+                <% if (listing.reviews && listing.reviews.length> 0) { %>
+
+                  <div class="reviews-list">
+
+                    <% listing.reviews.forEach((review)=> { %>
+
+                      <article class="review-card">
+
+                        <div class="review-top">
+
+                          <div class="review-author">
+
+                            <div class="review-avatar">
+
+                              <%= review.author && review.author.username ?
+                                review.author.username.charAt(0).toUpperCase() : "G" %>
+
+                            </div>
+
+                            <div>
+
+                              <strong>
+                                <%= review.author ? review.author.username : "Guest" %>
+                              </strong>
+
+                              <div class="review-stars">
+
+                                <% for (let i=1; i <=5; i++) { %>
+
+                                  <i class="<%= i <= review.rating
+                            ? 'fa-solid'
+                            : 'fa-regular' %> fa-star"></i>
+
+                                  <% } %>
+
+                              </div>
+
+                            </div>
+
+                          </div>
+
+
+                          <% if ( currUser && review.author && review.author._id &&
+                            review.author._id.toString()===currUser._id.toString() ) { %>
+
+                            <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                              method="POST">
+
+                              <button type="submit" class="review-delete">
+                                <i class="fa-regular fa-trash-can me-1"></i>
+                                Delete
+                              </button>
+
+                            </form>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <p class="review-comment">
                           <%= review.comment %>
                         </p>
 
-                        <p class="starability-result card-text" data-rating="<%= review.rating %>">
+                      </article>
 
-                        </p>
+                      <% }) %>
 
-                        <form class="mb-3" method="POST"
-                          action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-                          <button class="btn btn-sm btn-dark">Delete</button>
-                        </form>
+                  </div>
 
-                      </div>
+                  <% } else { %>
+
+                    <div class="text-center py-4">
+
+                      <i class="fa-regular fa-comment-dots fs-2 text-muted mb-2"></i>
+
+                      <p class="text-muted mb-0">
+                        No reviews yet. Be the first to share your experience.
+                      </p>
 
                     </div>
 
                     <% } %>
-                </div>
-              <% } %>
-        </div>
-  </div>
-  <div class="col-8 offset-3 mb-3">
-    <h4>Where you'll be</h4>
-    <div id="map"></div>
-  </div>
-  <script>
-    const map = L.map("map").setView(
-      [<%= listing.geometry.coordinates[1] %>, <%= listing.geometry.coordinates[0] %>],
-      13
-    );
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
+          </section>
+
+
+          <!-- MAP -->
+
+          <section>
+
+            <div class="map-card">
+
+              <div class="map-header">
+
+                <h3>
+                  <i class="fa-solid fa-map-location-dot me-2"></i>
+                  Where you'll stay
+                </h3>
+
+                <p>
+                  Explore the location of this WayPoint stay.
+                </p>
+
+              </div>
+
+              <div id="map"></div>
+
+            </div>
+
+          </section>
+
+
+        </main>
+
+
+        <!-- ===================================================
+         RIGHT COLUMN — STAY CARD
+         =================================================== -->
+
+        <aside class="listing-side-column">
+
+          <div class="stay-card">
+
+            <div class="stay-card-top">
+
+              <div class="stay-price">
+
+                <strong>
+                  ₹<%= listing.price.toLocaleString("en-IN") %>
+                </strong>
+
+                <span>
+                  / night
+                </span>
+
+              </div>
+
+
+              <div class="stay-rating">
+
+                <i class="fa-solid fa-star"></i>
+
+                <%= listing.rating %>
+
+              </div>
+
+            </div>
+
+
+            
+            <div class="stay-divider"></div>
+
+            <!-- BOOKING BUTTON -->
+
+            <a href="/bookings/new?listingId=<%= listing._id %>" class="btn trip-btn">
+              <i class="fa-regular fa-calendar-check me-2"></i>
+              Book Now
+            </a>
+
+            <div class="stay-divider"></div>
+
+            <!-- TRIP PLANNER -->
+          
+            <div class="trip-box">
+
+              <div class="trip-box-label">
+
+                <i class="fa-solid fa-suitcase-rolling"></i>
+
+                <span>
+                  Planning a trip?
+                </span>
+
+              </div>
+
+              <p>
+                Save this stay to your trip and keep your travel plans organized.
+              </p>
+
+              <a href="/trips?listingId=<%= listing._id %>" class="btn trip-btn">
+
+                <i class="fa-solid fa-plus me-2"></i>
+
+                Add to My Trip
+
+              </a>
+
+            </div>
+
+
+            <div class="stay-note">
+
+              <i class="fa-solid fa-circle-info"></i>
+
+              <span>
+                Add this stay to an existing trip or start planning a new adventure.
+              </span>
+
+            </div>
+
+
+            <!-- OWNER ACTIONS -->
+
+            <% if ( currUser && listing.owner && listing.owner._id &&
+              listing.owner._id.toString()===currUser._id.toString() ) { %>
+
+              <div class="stay-divider"></div>
+
+              <div class="owner-actions">
+
+                <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-dark">
+                  <i class="fa-regular fa-pen-to-square me-1"></i>
+                  Edit
+                </a>
+
+
+                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+
+                  <button type="submit" class="btn btn-outline-danger">
+                    <i class="fa-regular fa-trash-can me-1"></i>
+                    Delete
+                  </button>
+
+                </form>
+
+              </div>
+
+              <% } %>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+  </div>
+
+
+  <!-- =========================================================
+     LIKE + GALLERY JAVASCRIPT
+     ========================================================= -->
+
+  <script>
+
+    /* ---------- Like Button ---------- */
+
+    const likeButton = document.getElementById("likeButton");
+
+    if (likeButton) {
+
+      likeButton.addEventListener("click", async () => {
+
+        const listingId = likeButton.dataset.listingId;
+
+        try {
+
+          const response = await fetch(
+            `/listings/${listingId}/like`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              }
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error("Like request failed");
+          }
+
+          const data = await response.json();
+
+          const icon = likeButton.querySelector("i");
+
+          if (data.liked) {
+
+            likeButton.classList.add("liked");
+
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+
+          } else {
+
+            likeButton.classList.remove("liked");
+
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+
+          }
+
+        } catch (error) {
+
+          console.error("Like error:", error);
+
+        }
+
+      });
+
+    }
+
+
+    /* ---------- Gallery Counter ---------- */
+
+    const gallery = document.getElementById("listingGallery");
+    const currentCounter = document.getElementById("galleryCurrent");
+
+    if (gallery && currentCounter) {
+
+      gallery.addEventListener(
+        "slid.bs.carousel",
+        (event) => {
+
+          currentCounter.textContent =
+            event.to + 1;
+
+          document
+            .querySelectorAll(".gallery-thumbnail")
+            .forEach((thumbnail, index) => {
+
+              thumbnail.classList.toggle(
+                "active",
+                index === event.to
+              );
+
+            });
+
+        }
+      );
+
+    }
+
+
+    /* ---------- Keyboard Gallery Navigation ---------- */
+
+    document.addEventListener("keydown", (event) => {
+
+      if (!gallery) return;
+
+      const activeElement = document.activeElement;
+
+      if (
+        activeElement &&
+        (
+          activeElement.tagName === "INPUT" ||
+          activeElement.tagName === "TEXTAREA" ||
+          activeElement.tagName === "SELECT"
+        )
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+
+        bootstrap
+          .Carousel
+          .getOrCreateInstance(gallery)
+          .prev();
+
+      }
+
+      if (event.key === "ArrowRight") {
+
+        bootstrap
+          .Carousel
+          .getOrCreateInstance(gallery)
+          .next();
+
+      }
+
+    });
+
+  </script>
+
+
+  <!-- =========================================================
+     LEAFLET MAP
+     ========================================================= -->
+
+<script>
+  window.addEventListener("load", function () {
+    const mapElement = document.getElementById("map");
+
+    if (!mapElement) return;
+
+    if (typeof L === "undefined") {
+      console.error("Leaflet did not load. Check /leaflet/leaflet.js");
+      return;
+    }
+
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+    const longitude = coordinates[0];
+    const latitude = coordinates[1];
+
+    const map = L.map("map").setView([latitude, longitude], 12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    L.marker([
-    <%= listing.geometry.coordinates[1] %>,
-    <%= listing.geometry.coordinates[0] %>
-  ]).addTo(map)
-      .bindPopup("<%= listing.title %>")
+    L.marker([latitude, longitude])
+      .addTo(map)
+      .bindPopup(
+        `<strong><%= listing.title %></strong><br><%= listing.location %>`
+      )
       .openPopup();
-  </script>
+  });
+</script>  

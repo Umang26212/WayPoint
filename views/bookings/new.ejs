@@ -1,0 +1,145 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container my-5" style="max-width: 720px;">
+
+  <div class="mb-4">
+    <p class="text-uppercase text-muted small fw-bold">
+      WayPoint Reservations
+    </p>
+
+    <h1 class="fw-bold">Request your stay</h1>
+
+    <p class="text-muted">
+      Choose your dates and guest count to request a booking.
+    </p>
+  </div>
+
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4 p-md-5">
+
+      <div class="mb-4">
+        <h4 class="fw-bold"><%= listing.title %></h4>
+        <p class="text-muted mb-2">
+          <i class="fa-solid fa-location-dot me-1"></i>
+          <%= listing.location %>, <%= listing.country %>
+        </p>
+
+        <p class="mb-0">
+          <strong>₹<%= listing.price.toLocaleString("en-IN") %></strong>
+          <span class="text-muted"> / night</span>
+        </p>
+      </div>
+
+      <hr>
+
+      <form action="/bookings" method="POST">
+
+        <input
+          type="hidden"
+          name="booking[listingId]"
+          value="<%= listing._id %>"
+        >
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label for="checkIn" class="form-label fw-semibold">
+              Check-in
+            </label>
+
+            <input
+              type="date"
+              class="form-control"
+              id="checkIn"
+              name="booking[checkIn]"
+              required
+            >
+          </div>
+
+          <div class="col-md-6">
+            <label for="checkOut" class="form-label fw-semibold">
+              Check-out
+            </label>
+
+            <input
+              type="date"
+              class="form-control"
+              id="checkOut"
+              name="booking[checkOut]"
+              required
+            >
+          </div>
+
+          <div class="col-12">
+            <label for="guests" class="form-label fw-semibold">
+              Number of guests
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              id="guests"
+              name="booking[guests]"
+              min="1"
+              max="<%= listing.guests %>"
+              value="1"
+              required
+            >
+
+            <div class="form-text">
+              This property accommodates up to <%= listing.guests %> guests.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="alert alert-light border mt-4 mb-4">
+          <i class="fa-solid fa-circle-info me-2"></i>
+          Your booking will be a request. It is not confirmed until the host
+          approves it.
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 py-3 rounded-3">
+          Send Booking Request
+        </button>
+
+        <a
+          href="/listings/<%= listing._id %>"
+          class="btn btn-outline-secondary w-100 mt-2 rounded-3"
+        >
+          Back to listing
+        </a>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const checkInInput = document.getElementById("checkIn");
+  const checkOutInput = document.getElementById("checkOut");
+
+  // Prevent selecting a past check-in date.
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  checkInInput.min = localToday;
+  checkOutInput.min = localToday;
+
+  checkInInput.addEventListener("change", () => {
+    checkOutInput.min = checkInInput.value
+      ? checkInInput.value
+      : localToday;
+
+    if (
+      checkOutInput.value &&
+      checkOutInput.value <= checkInInput.value
+    ) {
+      checkOutInput.value = "";
+    }
+  });
+</script>

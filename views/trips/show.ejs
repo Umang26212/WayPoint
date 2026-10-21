@@ -1,0 +1,910 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .trip-show-page {
+        padding: 2.5rem 0 5rem;
+    }
+
+    /* =========================
+       Header
+    ========================= */
+
+    .trip-header {
+        margin-bottom: 1.8rem;
+    }
+
+    .trip-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #777;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 0.55rem;
+    }
+
+    .trip-title {
+        font-size: 2.35rem;
+        font-weight: 700;
+        color: #222;
+        margin: 0 0 0.45rem;
+        letter-spacing: -0.02em;
+    }
+
+    .trip-destination {
+        color: #717171;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+
+    /* =========================
+       Hero
+    ========================= */
+
+    .trip-hero-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.2rem;
+        background: #f5f5f5;
+        height: 430px;
+    }
+
+    .trip-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .trip-hero-overlay {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 2.5rem 1.5rem 1.4rem;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0)
+        );
+        color: #fff;
+    }
+
+    .trip-hero-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        opacity: 0.9;
+        margin-bottom: 0.25rem;
+    }
+
+    .trip-hero-location {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .trip-image-placeholder {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.2rem;
+        color: #777;
+    }
+
+    /* =========================
+       Overview Card
+    ========================= */
+
+    .overview-card {
+        border: 1px solid #e9e9e9 !important;
+        border-radius: 1.2rem !important;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .overview-card .card-body {
+        padding: 1.5rem !important;
+    }
+
+    .overview-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 1.1rem;
+    }
+
+    .overview-card hr {
+        border-color: #eeeeee;
+        opacity: 1;
+        margin: 1rem 0;
+    }
+
+    .overview-item {
+        margin-bottom: 1rem;
+    }
+
+    .overview-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .overview-label {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 0.22rem;
+    }
+
+    .overview-label i {
+        width: 16px;
+        color: #777;
+        text-align: center;
+    }
+
+    .overview-value {
+        color: #717171;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        padding-left: 1.45rem;
+    }
+
+    .budget-section {
+        background: #f8f8f8;
+        border-radius: 0.85rem;
+        padding: 1rem;
+        margin-top: 0.3rem;
+    }
+
+    .budget-main {
+        color: #222;
+        font-size: 1.4rem;
+        font-weight: 700;
+        display: block;
+        margin-top: 0.2rem;
+    }
+
+    .budget-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+        margin-top: 0.9rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid #e8e8e8;
+    }
+
+    .budget-detail-label {
+        display: block;
+        color: #777;
+        font-size: 0.72rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .budget-detail-value {
+        color: #333;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    /* =========================
+       Divider
+    ========================= */
+
+    .section-divider {
+        border: 0;
+        border-top: 1px solid #eeeeee;
+        margin: 3rem 0;
+        opacity: 1;
+    }
+
+    /* =========================
+       Itinerary Header
+    ========================= */
+
+    .itinerary-top {
+        margin-bottom: 1.5rem;
+    }
+
+    .itinerary-heading {
+        font-size: 1.65rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem;
+        color: #222;
+        letter-spacing: -0.01em;
+    }
+
+    .activity-count {
+        color: #777;
+        font-size: 0.82rem;
+    }
+
+    .add-activity-btn {
+        background: #222 !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 0.7rem !important;
+        padding: 0.68rem 1rem !important;
+        font-size: 0.83rem;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .add-activity-btn:hover {
+        background: #444 !important;
+        transform: translateY(-1px);
+    }
+
+    /* =========================
+       Day Cards
+    ========================= */
+
+    .day-card {
+        border: 1px solid #e9e9e9 !important;
+        border-radius: 1.1rem !important;
+        overflow: hidden;
+        background: #fff;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.025) !important;
+    }
+
+    .day-header {
+        background: #fafafa;
+        border-bottom: 1px solid #eeeeee;
+        padding: 0.95rem 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .day-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #222;
+        margin: 0;
+    }
+
+    .day-label {
+        font-size: 0.72rem;
+        color: #888;
+    }
+
+    .day-body {
+        padding: 1.25rem;
+    }
+
+    /* =========================
+       Activities
+    ========================= */
+
+    .activity-item {
+        position: relative;
+        padding: 0 0 1.3rem 2rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .activity-item::before {
+        content: "";
+        position: absolute;
+        left: 0.2rem;
+        top: 0.2rem;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: #222;
+        box-shadow: 0 0 0 4px #f1f1f1;
+    }
+
+    .activity-item::after {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        top: 1rem;
+        bottom: -1.25rem;
+        width: 1px;
+        background: #e5e5e5;
+    }
+
+    .activity-item:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0.7rem;
+        padding-bottom: 0.3rem;
+    }
+
+    .activity-item:last-of-type::after {
+        display: none;
+    }
+
+    .activity-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #222;
+        margin: 0 0 0.35rem;
+    }
+
+    .activity-title i {
+        color: #777;
+        font-size: 0.82rem;
+        margin-right: 0.25rem;
+    }
+
+    .activity-location {
+        color: #717171;
+        font-size: 0.82rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .activity-location i {
+        margin-right: 0.3rem;
+    }
+
+    .activity-notes {
+        background: #f8f8f8;
+        border-radius: 0.7rem;
+        padding: 0.7rem 0.8rem;
+        color: #555;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+    }
+
+    .activity-notes i {
+        margin-right: 0.35rem;
+        color: #777;
+    }
+
+    .activity-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .activity-actions .btn,
+    .another-activity-btn {
+        border-radius: 0.55rem !important;
+        font-size: 0.76rem;
+        padding: 0.42rem 0.72rem !important;
+    }
+
+    .another-activity-btn {
+        margin-left: 2rem;
+    }
+
+    /* =========================
+       Empty State
+    ========================= */
+
+    .empty-itinerary {
+        text-align: center;
+        padding: 4rem 1.5rem;
+        border: 1px dashed #d8d8d8;
+        border-radius: 1.1rem;
+        background: #fafafa;
+    }
+
+    .empty-icon {
+        width: 4.2rem;
+        height: 4.2rem;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #f0f0f0;
+        font-size: 1.9rem;
+    }
+
+    .empty-itinerary h4 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.4rem;
+    }
+
+    .empty-itinerary p {
+        color: #717171;
+        font-size: 0.86rem;
+        margin-bottom: 1.2rem;
+    }
+
+    /* =========================
+       Mobile
+    ========================= */
+
+    @media (max-width: 991px) {
+        .trip-hero-wrapper {
+            height: 360px;
+        }
+
+        .overview-card {
+            margin-top: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .trip-show-page {
+            padding-top: 1.5rem;
+        }
+
+        .trip-title {
+            font-size: 1.8rem;
+        }
+
+        .trip-hero-wrapper {
+            height: 300px;
+            border-radius: 1rem;
+        }
+
+        .section-divider {
+            margin: 2.3rem 0;
+        }
+
+        .itinerary-heading {
+            font-size: 1.4rem;
+        }
+
+        .itinerary-top {
+            align-items: flex-start !important;
+            gap: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .trip-title {
+            font-size: 1.6rem;
+        }
+
+        .trip-hero-wrapper {
+            height: 240px;
+            border-radius: 0.8rem;
+        }
+
+        .trip-hero-overlay {
+            padding: 2rem 1rem 1rem;
+        }
+
+        .overview-card .card-body {
+            padding: 1.2rem !important;
+        }
+
+        .budget-details {
+            grid-template-columns: 1fr;
+        }
+
+        .itinerary-top {
+            flex-direction: column;
+        }
+
+        .add-activity-btn {
+            width: 100%;
+        }
+
+        .activity-actions {
+            flex-direction: column;
+        }
+
+        .activity-actions .btn,
+        .activity-actions form {
+            width: 100%;
+        }
+
+        .activity-actions form button {
+            width: 100%;
+        }
+
+        .another-activity-btn {
+            width: calc(100% - 2rem);
+        }
+    }
+</style>
+
+<div class="container trip-show-page">
+
+<!-- Trip Header -->
+<div class="trip-header">
+
+    <div class="trip-eyebrow">
+        <i class="fa-solid fa-suitcase-rolling"></i>
+        My Trip
+    </div>
+
+    <h1 class="trip-title">
+        <%= trip.title %>
+    </h1>
+
+    <% if (trip.destination) { %>
+        <p class="trip-destination">
+            <i class="fa-solid fa-location-dot"></i>
+            <%= trip.destination.title %>
+        </p>
+    <% } %>
+
+</div>
+
+
+<!-- Hero + Overview -->
+<div class="row g-4 align-items-stretch">
+
+    <!-- Destination Image -->
+    <div class="col-lg-8">
+
+        <div class="trip-hero-wrapper">
+
+            <% if (trip.destination && trip.destination.image) { %>
+
+                <img
+                    src="<%= trip.destination.image.url %>"
+                    class="trip-hero-image"
+                    alt="<%= trip.destination.title %>"
+                >
+
+                <div class="trip-hero-overlay">
+
+                    <div class="trip-hero-label">
+                        Your destination
+                    </div>
+
+                    <p class="trip-hero-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <%= trip.destination.title %>
+                    </p>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="trip-image-placeholder">
+                    🧳
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+
+    <!-- Trip Overview -->
+    <div class="col-lg-4">
+
+        <div class="card overview-card h-100">
+
+            <div class="card-body">
+
+                <h5 class="overview-title">
+                    Trip Overview
+                </h5>
+
+                <hr>
+
+
+                <!-- Destination -->
+                <div class="overview-item">
+
+                    <span class="overview-label">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Destination
+                    </span>
+
+                    <span class="overview-value">
+                        <%= trip.title.replace(" Trip", "") %>
+                    </span>
+
+                </div>
+
+
+                <!-- Dates -->
+                <div class="overview-item">
+
+                    <span class="overview-label">
+                        <i class="fa-regular fa-calendar"></i>
+                        Dates
+                    </span>
+
+                    <span class="overview-value">
+                        <%= trip.startDate.toLocaleDateString() %>
+                        -
+                        <%= trip.endDate.toLocaleDateString() %>
+                    </span>
+
+                </div>
+
+
+                <!-- Duration -->
+                <div class="overview-item">
+
+                    <span class="overview-label">
+                        <i class="fa-regular fa-clock"></i>
+                        Duration
+                    </span>
+
+                    <span class="overview-value">
+                        <%= duration %>
+                        day<%= duration > 1 ? "s" : "" %>
+                    </span>
+
+                </div>
+
+
+                <!-- Travelers -->
+                <div class="overview-item">
+
+                    <span class="overview-label">
+                        <i class="fa-solid fa-users"></i>
+                        Travelers
+                    </span>
+
+                    <span class="overview-value">
+                        <%= trip.travelers %>
+                    </span>
+
+                </div>
+
+
+                <!-- Activities -->
+                <div class="overview-item">
+
+                    <span class="overview-label">
+                        <i class="fa-solid fa-route"></i>
+                        Activities
+                    </span>
+
+                    <span class="overview-value">
+                        <%= activityCount %> planned
+                    </span>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- Budget -->
+                <div class="budget-section">
+
+                    <span class="overview-label">
+                        💰 Total Budget
+                    </span>
+
+                    <span class="budget-main">
+                        ₹<%= (trip.budget || 0).toLocaleString("en-IN") %>
+                    </span>
+
+
+                    <div class="budget-details">
+
+                        <div>
+
+                            <span class="budget-detail-label">
+                                Per day
+                            </span>
+
+                            <span class="budget-detail-value">
+                                ₹<%= budgetPerDay.toLocaleString("en-IN") %>
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="budget-detail-label">
+                                Per traveler
+                            </span>
+
+                            <span class="budget-detail-value">
+                                ₹<%= budgetPerTraveler.toLocaleString("en-IN") %>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Divider -->
+<hr class="section-divider">
+
+
+<!-- Itinerary Header -->
+<div class="d-flex justify-content-between align-items-center itinerary-top">
+
+    <div>
+
+        <h2 class="itinerary-heading">
+            Your Itinerary 🗓️
+        </h2>
+
+        <span class="activity-count">
+
+            <%= activityCount %>
+            planned
+            <%= activityCount === 1 ? "activity" : "activities" %>
+
+        </span>
+
+    </div>
+
+
+    <a
+        href="/trips/<%= trip._id %>/itinerary/new"
+        class="btn add-activity-btn"
+    >
+        <i class="fa-solid fa-plus"></i>
+        Add Activity
+    </a>
+
+</div>
+
+
+<!-- Empty Itinerary -->
+<% if (!trip.itinerary || trip.itinerary.length === 0) { %>
+
+    <div class="empty-itinerary">
+
+        <div class="empty-icon">
+            🗺️
+        </div>
+
+        <h4>
+            No activities planned yet
+        </h4>
+
+        <p>
+            Start building your day-by-day itinerary.
+        </p>
+
+        <a
+            href="/trips/<%= trip._id %>/itinerary/new"
+            class="btn btn-outline-dark"
+        >
+            Add Your First Activity
+        </a>
+
+    </div>
+
+
+<% } else { %>
+
+
+    <!-- Group Activities By Day -->
+    <% const days = [...new Set(
+        trip.itinerary.map(item => item.day)
+    )].sort((a, b) => a - b); %>
+
+
+    <% days.forEach(day => { %>
+
+        <div class="card day-card">
+
+            <!-- Day Header -->
+            <div class="day-header">
+
+                <h4 class="day-title">
+                    Day <%= day %>
+                </h4>
+
+                <span class="day-label">
+                    <%= trip.itinerary.filter(item => item.day === day).length %>
+                    <%= trip.itinerary.filter(item => item.day === day).length === 1
+                        ? "activity"
+                        : "activities" %>
+                </span>
+
+            </div>
+
+
+            <!-- Day Activities -->
+            <div class="day-body">
+
+                <% trip.itinerary
+                    .filter(item => item.day === day)
+                    .forEach(item => { %>
+
+
+                    <div class="activity-item">
+
+                        <!-- Activity Title -->
+                        <h5 class="activity-title">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <%= item.activity %>
+
+                        </h5>
+
+
+                        <!-- Location -->
+                        <% if (item.location) { %>
+
+                            <p class="activity-location">
+
+                                <i class="fa-solid fa-map-pin"></i>
+
+                                <%= item.location %>
+
+                            </p>
+
+                        <% } %>
+
+
+                        <!-- Notes -->
+                        <% if (item.notes) { %>
+
+                            <p class="activity-notes">
+
+                                <i class="fa-regular fa-note-sticky"></i>
+
+                                <%= item.notes %>
+
+                            </p>
+
+                        <% } %>
+
+
+                        <!-- Actions -->
+                        <div class="activity-actions">
+
+                            <a
+                                href="/trips/<%= trip._id %>/itinerary/<%= item._id %>/edit"
+                                class="btn btn-sm btn-outline-dark"
+                            >
+                                <i class="fa-regular fa-pen-to-square"></i>
+                                Edit
+                            </a>
+
+
+                            <form
+                                action="/trips/<%= trip._id %>/itinerary/<%= item._id %>?_method=DELETE"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Are you sure you want to delete this activity?')"
+                                >
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                <% }) %>
+
+
+                <!-- Add Another Activity -->
+                <a
+                    href="/trips/<%= trip._id %>/itinerary/new"
+                    class="btn btn-sm btn-outline-dark another-activity-btn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add another activity
+                </a>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+<% } %>
+
+
+</div>

@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const wrapAsync = require("../utils/wrapAsync.js");
 const Listing = require("../models/listing.js");
-const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
+const { isLoggedIn, isHost,isOwner, validateListing } = require("../middleware.js");
 const listingController = require("../controllers/listings.js");
 const multer = require("multer");
 const { storage } = require("../cloudConfig.js");
@@ -13,14 +13,21 @@ router
   .get(wrapAsync(listingController.index)) //listing controllers function
   .post(
     isLoggedIn,
-
-    upload.single("listing[image]"),
+    isHost,
+    upload.array("listing[images]",10),
     validateListing,
     wrapAsync(listingController.createListing),
   );
 
 //New Route
-router.get("/new", isLoggedIn, listingController.renderNewForm);
+router.get("/new", isLoggedIn,isHost,listingController.renderNewForm);
+
+// Like / Unlike Listing
+router.post(
+  "/:id/like",
+  isLoggedIn,
+  wrapAsync(listingController.toggleLike)
+);
 
 router
   .route("/:id")

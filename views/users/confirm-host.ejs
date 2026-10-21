@@ -1,0 +1,31 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5" style="max-width: 720px;">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+        <div class="mb-3">
+            <i class="fa-solid fa-house-circle-check fa-3x" style="color: #fe424d;"></i>
+        </div>
+
+        <p class="text-uppercase fw-bold small mb-2" style="color: #fe424d; letter-spacing: 2px;">
+            WayPoint Hosting
+        </p>
+
+        <h1 class="fw-bold mb-3">Ready to become a host?</h1>
+
+        <p class="text-secondary mb-4" style="line-height: 1.8;">
+            Your account will gain access to property listing creation and
+            booking request management. Make sure you have the right to
+            list the property you intend to share.
+        </p>
+
+        <form action="/users/become-host/start" method="POST">
+            <button type="submit" class="btn btn-danger btn-lg rounded-3 px-4">
+                Confirm and Become a Host
+            </button>
+        </form>
+
+        <a href="/users/become-host" class="text-secondary mt-3">
+            Go back
+        </a>
+    </div>
+</div>

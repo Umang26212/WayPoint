@@ -4,7 +4,7 @@ require("dotenv").config();
 
 const Listing = require("./models/listing");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const MONGO_URL = "mongodb://127.0.0.1:27017/waypoint";
 
 async function updateCoordinates() {
   try {
@@ -36,7 +36,7 @@ async function updateCoordinates() {
             limit: 1,
           },
           headers: {
-            "User-Agent": "Wanderlust College Project",
+            "User-Agent": "WayPoint College Project",
           },
         }
       );

@@ -7,13 +7,32 @@ module.exports.listingSchema = Joi.object({
     location: Joi.string().required(),
     country: Joi.string().required(),
     price: Joi.number().required().min(0),
-    image: Joi.alternatives().try(
-  Joi.object({
-    url: Joi.string().allow("", null),
-    filename: Joi.string().allow("", null)
-  }),
-  Joi.string().allow("", null)
-),
+
+    category: Joi.string()
+      .valid(
+        "trending",
+        "rooms",
+        "iconic-cities",
+        "mountains",
+        "castles",
+        "amazing-pools",
+        "camping",
+        "farms",
+        "arctic",
+        "domes",
+        "boats"
+      )
+      .required(),
+
+    images: Joi.array()
+      .items(
+        Joi.object({
+          url: Joi.string().allow("", null),
+          filename: Joi.string().allow("", null),
+        })
+      )
+      .min(1)
+      .required(),
   }).required(),
 });
 

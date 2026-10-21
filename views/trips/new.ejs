@@ -1,0 +1,87 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <h2 class="mb-4">Plan Your Trip ✈️</h2>
+
+                <form action="/trips" method="POST">
+
+                    <!-- Trip Name -->
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Trip Name
+                        </label>
+
+                        <input type="text" id="title" name="trip[title]" class="form-control"
+                            placeholder="e.g. Manali Adventure" required>
+                    </div>
+
+                    <!-- Destination -->
+                    <div class="mb-3">
+                        <label for="destination" class="form-label">
+                            Destination
+                        </label>
+
+                        <select id="destination" name="trip[destination]" class="form-select" required>
+                            <option value="">Select a destination</option>
+
+                            <% listings.forEach(listing=> { %>
+                                <option value="<%= listing._id %>" <%=selectedListingId==listing._id.toString()
+                                    ? "selected" : "" %>
+                                    >
+                                    <%= listing.title %>
+                                </option>
+                                <% }) %>
+
+                        </select>
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="mb-3">
+                        <label for="startDate" class="form-label">
+                            Start Date
+                        </label>
+
+                        <input type="date" id="startDate" name="trip[startDate]" class="form-control" required>
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="mb-3">
+                        <label for="endDate" class="form-label">
+                            End Date
+                        </label>
+
+                        <input type="date" id="endDate" name="trip[endDate]" class="form-control" required>
+                    </div>
+
+                    <!-- Travelers -->
+                    <div class="mb-3">
+                        <label for="travelers" class="form-label">
+                            Number of Travelers
+                        </label>
+
+                        <input type="number" id="travelers" name="trip[travelers]" class="form-control" min="1"
+                            value="1" required>
+                    </div>
+
+                    <!-- Budget -->
+                    <div class="mb-4">
+                        <label for="budget" class="form-label">
+                            Estimated Budget (₹)
+                        </label>
+
+                        <input type="number" id="budget" name="trip[budget]" class="form-control" min="0"
+                            placeholder="e.g. 30000">
+                    </div>
+
+                    <button class="btn btn-dark">
+                        Create Trip ✨
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>

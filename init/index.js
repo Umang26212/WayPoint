@@ -1,9 +1,14 @@
 const mongoose = require("mongoose");
+require("dotenv").config();
+
 const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
+
+const MONGO_URL = process.env.ATLASDB_URL;
 main()
   .then(() => {
     console.log("connected to DB");
@@ -17,10 +22,21 @@ async function main() {
 }
 
 const initDB = async () => {
+
   await Listing.deleteMany({});
-   initData.data =initData.data.map((obj) => ({...obj , owner:"6a7b0ed3c2c277b888c79c8f"}));
-  await Listing.insertMany(initData.data);
+
+  const listingsWithOwner = initData.data.map((obj) => ({
+    ...obj,
+    owner: "6ab411c096720812f0ee0801"
+  }));
+
+  await Listing.insertMany(listingsWithOwner);
+
   console.log("data was initialized");
+
+  await mongoose.connection.close();
+
 };
 
 initDB();
+

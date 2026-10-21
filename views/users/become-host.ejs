@@ -1,0 +1,293 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .host-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 5rem;
+    }
+
+    .host-hero {
+        padding: 4rem 2rem;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #fff1f0, #fff9f5);
+        text-align: center;
+    }
+
+    .host-eyebrow {
+        color: #fe424d;
+        font-size: 0.8rem;
+        font-weight: 750;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .host-hero h1 {
+        max-width: 750px;
+        margin: 1rem auto;
+        color: #222;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+    }
+
+    .host-hero p {
+        max-width: 620px;
+        margin: 0 auto 1.75rem;
+        color: #666;
+        font-size: 1.05rem;
+        line-height: 1.8;
+    }
+
+    .host-primary-btn {
+        display: inline-block;
+        padding: 0.9rem 1.6rem;
+        border-radius: 12px;
+        background: #fe424d;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: background 0.2s ease;
+    }
+
+    .host-primary-btn:hover {
+        background: #e8323d;
+        color: white;
+    }
+
+    .host-section {
+        padding-top: 3.5rem;
+    }
+
+    .host-section h2 {
+        margin-bottom: 0.75rem;
+        color: #222;
+        font-size: clamp(1.7rem, 3vw, 2.2rem);
+        font-weight: 750;
+    }
+
+    .host-section-intro {
+        margin-bottom: 2rem;
+        color: #777;
+        line-height: 1.7;
+    }
+
+    .host-benefit {
+        height: 100%;
+        padding: 1.75rem;
+        border: 1px solid #eee;
+        border-radius: 18px;
+        background: #fff;
+    }
+
+    .host-benefit-icon {
+        display: inline-flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+        border-radius: 14px;
+        background: #fff0f0;
+        color: #fe424d;
+        font-size: 1.25rem;
+    }
+
+    .host-benefit h3 {
+        margin-bottom: 0.65rem;
+        color: #222;
+        font-size: 1.15rem;
+        font-weight: 750;
+    }
+
+    .host-benefit p {
+        margin-bottom: 0;
+        color: #777;
+        line-height: 1.7;
+    }
+
+    .host-steps {
+        padding: 1.5rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .host-step-number {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        border-radius: 50%;
+        background: #fe424d;
+        color: white;
+        font-weight: 750;
+        flex-shrink: 0;
+    }
+
+    .host-steps h3 {
+        color: #222;
+        font-size: 1.05rem;
+        font-weight: 750;
+    }
+
+    .host-steps p {
+        margin-bottom: 0;
+        color: #777;
+        line-height: 1.7;
+    }
+
+    .host-bottom-cta {
+        margin-top: 3.5rem;
+        padding: 2.5rem 1.5rem;
+        border-radius: 20px;
+        background: #222;
+        color: white;
+        text-align: center;
+    }
+
+    .host-bottom-cta h2 {
+        color: white;
+        font-weight: 750;
+    }
+
+    .host-bottom-cta p {
+        margin-bottom: 1.5rem;
+        color: #ddd;
+    }
+
+    @media (max-width: 576px) {
+        .host-page {
+            padding: 2rem 0.75rem 3rem;
+        }
+
+        .host-hero {
+            padding: 3rem 1.25rem;
+        }
+    }
+</style>
+
+<div class="host-page">
+
+    <section class="host-hero">
+        <span class="host-eyebrow">Welcome to WayPoint Hosting</span>
+
+        <h1>Turn your space into someone's next great journey.</h1>
+
+        <p>
+            Have a room, apartment, cottage, or unique place to share?
+            Welcome travellers, showcase your property, and manage booking
+            requests through WayPoint.
+        </p>
+
+        <% if (!currUser) { %>
+            <a href="/login?returnTo=/users/become-host" class="host-primary-btn">
+                Log in to get started
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        <% } else if (currUser.role === "host") { %>
+            <a href="/listings/new" class="host-primary-btn">
+                Add Your Listing
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        <% } else { %>
+            <a href="/users/become-host/start" class="host-primary-btn">
+                Start Hosting
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        <% } %>
+    </section>
+
+    <section class="host-section">
+        <h2>Why host with WayPoint?</h2>
+        <p class="host-section-intro">
+            Share your space with travellers looking for their next stay.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="host-benefit">
+                    <div class="host-benefit-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <h3>Showcase your space</h3>
+                    <p>
+                        Add property photos, descriptions, location, amenities,
+                        and pricing to help travellers discover your place.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="host-benefit">
+                    <div class="host-benefit-icon">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <h3>Manage requests</h3>
+                    <p>
+                        Review booking requests and decide whether to confirm
+                        or reject them from your host dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="host-benefit">
+                    <div class="host-benefit-icon">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3>Connect with travellers</h3>
+                    <p>
+                        Help people find a place to stay while discovering
+                        new destinations and experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="host-section">
+        <h2>How it works</h2>
+        <p class="host-section-intro">
+            Getting started is simple.
+        </p>
+
+        <div class="host-steps d-flex align-items-start">
+            <span class="host-step-number">1</span>
+            <div>
+                <h3>Create your host account</h3>
+                <p>Start with your existing WayPoint account.</p>
+            </div>
+        </div>
+
+        <div class="host-steps d-flex align-items-start">
+            <span class="host-step-number">2</span>
+            <div>
+                <h3>Add your property</h3>
+                <p>Provide your property's details, photos, location, and price.</p>
+            </div>
+        </div>
+
+        <div class="host-steps d-flex align-items-start">
+            <span class="host-step-number">3</span>
+            <div>
+                <h3>Manage booking requests</h3>
+                <p>Review incoming requests and manage reservations from your account.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="host-bottom-cta">
+        <h2>Ready to welcome your first traveller?</h2>
+        <p>Take the first step towards hosting with WayPoint.</p>
+
+        <% if (!currUser) { %>
+            <a href="/signup" class="host-primary-btn">Create an Account</a>
+        <% } else if (currUser.role === "host") { %>
+            <a href="/listings/new" class="host-primary-btn">Add Your Listing</a>
+        <% } else { %>
+            <a href="/users/become-host/start" class="host-primary-btn">Start Hosting</a>
+        <% } %>
+    </section>
+
+</div>

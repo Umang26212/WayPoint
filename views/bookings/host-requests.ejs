@@ -1,0 +1,369 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .host-booking-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 3rem 1rem 5rem;
+    }
+
+    .host-booking-heading {
+        margin-bottom: 2.5rem;
+    }
+
+    .host-booking-eyebrow {
+        color: #fe424d;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+    }
+
+    .host-booking-heading h1 {
+        color: #222;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 750;
+        letter-spacing: -1px;
+        margin-bottom: 0.6rem;
+    }
+
+    .host-booking-heading p {
+        color: #717171;
+    }
+
+    .host-booking-card {
+        background: #fff;
+        border: 1px solid #eee !important;
+        border-radius: 20px !important;
+        box-shadow: 0 5px 22px rgba(0, 0, 0, 0.05) !important;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .host-booking-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09) !important;
+    }
+
+    .host-booking-card .card-body {
+        padding: 1.75rem;
+    }
+
+    .host-property-title {
+        color: #222;
+        font-size: 1.35rem;
+        font-weight: 750;
+        margin-bottom: 0.6rem;
+    }
+
+    .host-booking-location {
+        color: #777;
+        font-size: 0.9rem;
+        margin-bottom: 1.3rem;
+    }
+
+    .host-traveller {
+        display: inline-block;
+        background: #f7f7f7;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 1rem;
+        color: #444;
+        font-size: 0.9rem;
+    }
+
+    .host-booking-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 1rem;
+    }
+
+    .host-booking-detail {
+        padding: 1rem;
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-radius: 13px;
+    }
+
+    .host-booking-detail span {
+        display: block;
+        color: #777;
+        font-size: 0.8rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .host-booking-detail strong {
+        color: #292929;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .host-booking-status {
+        display: inline-block;
+        padding: 0.65rem 1rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .host-status-pending {
+        color: #8a5a00;
+        background: #fff1c7;
+    }
+
+    .host-status-confirmed {
+        color: #176b3a;
+        background: #ddf5e5;
+    }
+
+    .host-status-rejected {
+        color: #a12632;
+        background: #fde7e9;
+    }
+
+    .host-status-other {
+        color: #555;
+        background: #eee;
+    }
+
+    .host-booking-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-top: 1.25rem;
+        min-width: 155px;
+    }
+
+    .host-booking-actions form {
+        margin: 0;
+    }
+
+    .host-booking-actions .btn {
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 650;
+        transition: all 0.2s ease;
+    }
+
+    .host-booking-actions .btn-success {
+        background: #198754;
+    }
+
+    .host-booking-empty {
+        padding: 4rem 1.5rem;
+        text-align: center;
+        border: 1px dashed #ddd;
+        border-radius: 20px;
+        background: #fcfcfc;
+    }
+
+    .host-booking-empty i {
+        color: #fe424d;
+        margin-bottom: 1rem;
+    }
+
+    .host-booking-empty h4 {
+        color: #222;
+        font-weight: 750;
+    }
+
+    .host-booking-empty p {
+        color: #777;
+    }
+
+    @media (max-width: 576px) {
+        .host-booking-page {
+            padding: 2rem 0.75rem 3rem;
+        }
+
+        .host-booking-card .card-body {
+            padding: 1.2rem;
+        }
+
+        .host-booking-details {
+            grid-template-columns: 1fr;
+        }
+
+        .host-booking-actions {
+            min-width: 0;
+        }
+    }
+</style>
+
+<div class="host-booking-page">
+
+    <div class="host-booking-heading">
+        <p class="host-booking-eyebrow">WayPoint Host Dashboard</p>
+        <h1>Booking Requests</h1>
+        <p>Manage reservations requested for your properties.</p>
+    </div>
+
+    <% if (bookings.length === 0) { %>
+
+        <div class="host-booking-empty">
+            <i class="fa-regular fa-calendar fa-3x"></i>
+            <h4>No booking requests yet</h4>
+            <p>New reservation requests for your properties will appear here.</p>
+            <a href="/listings" class="btn btn-dark mt-2">
+                Explore listings
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% bookings.forEach((booking) => { %>
+
+                <div class="col-12">
+                    <div class="card host-booking-card">
+                        <div class="card-body">
+
+                            <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
+
+                                <div class="flex-grow-1">
+
+                                    <h4 class="host-property-title">
+                                        <%= booking.listing ? booking.listing.title : "Listing unavailable" %>
+                                    </h4>
+
+                                    <% if (booking.listing) { %>
+                                        <p class="host-booking-location">
+                                            <i class="fa-solid fa-location-dot me-2"></i>
+                                            <%= booking.listing.location %>,
+                                            <%= booking.listing.country %>
+                                        </p>
+                                    <% } %>
+
+                                    <div class="host-traveller">
+                                        <i class="fa-regular fa-user me-2"></i>
+                                        <strong>Traveller:</strong>
+                                        <%= booking.traveller ? (booking.traveller.username || booking.traveller.email) : "User unavailable" %>
+                                    </div>
+
+                                    <div class="host-booking-details">
+
+                                        <div class="host-booking-detail">
+                                            <span>
+                                                <i class="fa-regular fa-calendar me-1"></i>
+                                                Check-in
+                                            </span>
+                                            <strong>
+                                                <%= new Date(booking.checkIn).toLocaleDateString("en-IN") %>
+                                            </strong>
+                                        </div>
+
+                                        <div class="host-booking-detail">
+                                            <span>
+                                                <i class="fa-regular fa-calendar-check me-1"></i>
+                                                Check-out
+                                            </span>
+                                            <strong>
+                                                <%= new Date(booking.checkOut).toLocaleDateString("en-IN") %>
+                                            </strong>
+                                        </div>
+
+                                        <div class="host-booking-detail">
+                                            <span>
+                                                <i class="fa-solid fa-users me-1"></i>
+                                                Guests
+                                            </span>
+                                            <strong><%= booking.guests %></strong>
+                                        </div>
+
+                                        <div class="host-booking-detail">
+                                            <span>
+                                                <i class="fa-solid fa-indian-rupee-sign me-1"></i>
+                                                Total price
+                                            </span>
+                                            <strong>
+                                                ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+                                            </strong>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="text-lg-end">
+
+                                    <% if (booking.status === "Pending") { %>
+                                        <span class="host-booking-status host-status-pending">
+                                            <i class="fa-regular fa-clock me-1"></i>
+                                            Pending
+                                        </span>
+                                    <% } else if (booking.status === "Confirmed") { %>
+                                        <span class="host-booking-status host-status-confirmed">
+                                            <i class="fa-solid fa-circle-check me-1"></i>
+                                            Confirmed
+                                        </span>
+                                    <% } else if (booking.status === "Rejected") { %>
+                                        <span class="host-booking-status host-status-rejected">
+                                            <i class="fa-solid fa-circle-xmark me-1"></i>
+                                            Rejected
+                                        </span>
+                                    <% } else { %>
+                                        <span class="host-booking-status host-status-other">
+                                            <%= booking.status %>
+                                        </span>
+                                    <% } %>
+
+                                    <% if (booking.status === "Pending") { %>
+
+                                        <div class="host-booking-actions">
+
+                                            <form
+                                                action="/bookings/<%= booking._id %>/status"
+                                                method="POST"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="status"
+                                                    value="Confirmed"
+                                                >
+
+                                                <button type="submit" class="btn btn-success w-100">
+                                                    <i class="fa-solid fa-check me-1"></i>
+                                                    Approve Booking
+                                                </button>
+                                            </form>
+
+                                            <form
+                                                action="/bookings/<%= booking._id %>/status"
+                                                method="POST"
+                                                onsubmit="return confirm('Are you sure you want to reject this booking request?');"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="status"
+                                                    value="Rejected"
+                                                >
+
+                                                <button type="submit" class="btn btn-outline-danger w-100">
+                                                    <i class="fa-solid fa-xmark me-1"></i>
+                                                    Reject Booking
+                                                </button>
+                                            </form>
+
+                                        </div>
+
+                                    <% } %>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>

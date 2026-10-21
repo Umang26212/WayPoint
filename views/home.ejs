@@ -1,0 +1,911 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="way-home">
+
+```
+<!-- HERO -->
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <p class="home-eyebrow">
+            DISCOVER • EXPLORE • PLAN
+        </p>
+
+        <h1>
+            Plan less.<br>
+            <span>Experience more.</span>
+        </h1>
+
+        <p class="home-hero-text">
+            Discover stays, explore destinations, save your
+            favorites and organize your next adventure with WayPoint.
+        </p>
+
+        <form action="/listings" method="GET" class="home-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Where do you want to go?"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Explore
+            </button>
+
+        </form>
+
+        <div class="home-hero-buttons">
+
+            <a href="/listings" class="home-btn home-btn-light">
+                Explore stays
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/trips/ai-planner" class="home-btn home-btn-outline">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Smart Trip Planner
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOURNEY -->
+<section class="home-journey">
+
+    <div class="home-section-title">
+
+        <p>HOW WAYPOINT WORKS</p>
+
+        <h2>
+            From inspiration to itinerary.
+        </h2>
+
+        <span>
+            Everything you need to organize your travel in one place.
+        </span>
+
+    </div>
+
+
+    <div class="home-steps">
+
+        <div class="home-step">
+
+            <div class="home-step-number">01</div>
+
+            <div class="home-step-icon">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+
+            <h3>Discover</h3>
+
+            <p>
+                Find destinations and travel experiences
+                that match what you are looking for.
+            </p>
+
+        </div>
+
+
+        <div class="home-step">
+
+            <div class="home-step-number">02</div>
+
+            <div class="home-step-icon">
+                <i class="fa-solid fa-house"></i>
+            </div>
+
+            <h3>Explore</h3>
+
+            <p>
+                Browse stays and check useful details
+                before deciding where to stay.
+            </p>
+
+        </div>
+
+
+        <div class="home-step">
+
+            <div class="home-step-number">03</div>
+
+            <div class="home-step-icon">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <h3>Save</h3>
+
+            <p>
+                Keep the places you like so you can
+                easily come back to them later.
+            </p>
+
+        </div>
+
+
+        <div class="home-step">
+
+            <div class="home-step-number">04</div>
+
+            <div class="home-step-icon">
+                <i class="fa-solid fa-route"></i>
+            </div>
+
+            <h3>Plan</h3>
+
+            <p>
+                Build and organize a day-by-day trip
+                using Smart Trip Planner.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED STAYS -->
+<section class="home-featured">
+
+    <div class="home-featured-heading">
+
+        <div>
+            <p>EXPLORE WAYPOINT</p>
+
+            <h2>Places worth discovering</h2>
+
+            <span>
+                A few stays from destinations available on WayPoint.
+            </span>
+        </div>
+
+        <a href="/listings" class="home-view-all">
+            View all
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <% listings.forEach(listing => { %>
+
+            <div class="col-lg-4 col-md-6">
+
+                <a
+                    href="/listings/<%= listing._id %>"
+                    class="home-listing"
+                >
+
+                    <div class="home-listing-image">
+
+                        <img
+                            src="<%= listing.image.url %>"
+                            alt="<%= listing.title %>"
+                        >
+
+                        <div class="home-listing-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <%= listing.location %>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="home-listing-info">
+
+                        <div>
+
+                            <h3>
+                                <%= listing.title %>
+                            </h3>
+
+                            <p>
+                                <%= listing.country %>
+                            </p>
+
+                        </div>
+
+                        <div class="home-rating">
+
+                            <i class="fa-solid fa-star"></i>
+
+                            <%= listing.rating || "4.5" %>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</section>
+
+
+<!-- PLANNER CTA -->
+<section class="home-planner">
+
+    <div class="home-planner-text">
+
+        <p>SMART TRIP PLANNER</p>
+
+        <h2>
+            Your next trip starts with an idea.
+        </h2>
+
+        <span>
+            Tell WayPoint your destination, budget, interests
+            and trip length, and create a personalized itinerary
+            that you can continue to organize and edit.
+        </span>
+
+        <a href="/trips/ai-planner" class="home-planner-btn">
+            Start planning
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <div class="home-planner-icon">
+        <i class="fa-solid fa-map-location-dot"></i>
+    </div>
+
+</section>
+```
+
+</div>
+
+<style>
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.way-home {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.home-hero {
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 5rem 1.5rem;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(20, 20, 20, 0.43),
+            rgba(20, 20, 20, 0.43)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85")
+        center / cover no-repeat;
+}
+
+
+.home-hero-content {
+    width: 100%;
+    max-width: 850px;
+}
+
+
+.home-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+
+.home-hero h1 {
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+    margin: 0 0 1.5rem;
+}
+
+
+.home-hero h1 span {
+    color: #ffb3b8;
+}
+
+
+.home-hero-text {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+
+    font-size: 1.05rem;
+    line-height: 1.7;
+
+    color: rgba(255,255,255,0.9);
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.home-search {
+    max-width: 650px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0.45rem;
+
+    background: white;
+    border-radius: 999px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+
+    color: #555;
+}
+
+
+.home-search > i {
+    margin-left: 1.2rem;
+}
+
+
+.home-search input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    padding: 0.85rem 1rem;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+
+.home-search button {
+    border: none;
+
+    background: #fe424d;
+    color: white;
+
+    padding: 0.85rem 1.5rem;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.home-search button:hover {
+    background: #e63946;
+}
+
+
+/* =========================
+   HERO BUTTONS
+========================= */
+
+.home-hero-buttons {
+    margin-top: 1.3rem;
+
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+
+    flex-wrap: wrap;
+}
+
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+
+    padding: 0.8rem 1.25rem;
+
+    border-radius: 0.7rem;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+
+.home-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+.home-btn-light {
+    background: white;
+    color: #222;
+}
+
+
+.home-btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(6px);
+}
+
+
+/* =========================
+   JOURNEY
+========================= */
+
+.home-journey {
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 6rem 1.5rem 5rem;
+}
+
+
+.home-section-title {
+    text-align: center;
+
+    margin-bottom: 4rem;
+}
+
+
+.home-section-title p,
+.home-featured-heading p,
+.home-planner-text > p {
+    color: #fe424d;
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.18em;
+
+    font-weight: 700;
+
+    margin-bottom: 0.7rem;
+}
+
+
+.home-section-title h2,
+.home-featured-heading h2,
+.home-planner h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    font-weight: 700;
+
+    letter-spacing: -0.04em;
+
+    margin-bottom: 0.7rem;
+}
+
+
+.home-section-title span,
+.home-featured-heading span {
+    color: #777;
+
+    font-size: 0.95rem;
+}
+
+
+/* =========================
+   STEPS
+========================= */
+
+.home-steps {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1.5rem;
+}
+
+
+.home-step {
+    padding: 1.5rem;
+
+    border-top: 1px solid #e9e9e9;
+}
+
+
+.home-step-number {
+    color: #aaa;
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+
+    margin-bottom: 1.2rem;
+}
+
+
+.home-step-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff1f2;
+
+    color: #fe424d;
+
+    font-size: 1.15rem;
+
+    margin-bottom: 1.2rem;
+}
+
+
+.home-step h3 {
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    margin-bottom: 0.5rem;
+}
+
+
+.home-step p {
+    color: #777;
+
+    font-size: 0.9rem;
+
+    line-height: 1.65;
+
+    margin: 0;
+}
+
+
+/* =========================
+   FEATURED
+========================= */
+
+.home-featured {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 3rem 1.5rem 6rem;
+}
+
+
+.home-featured-heading {
+    display: flex;
+
+    align-items: end;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+}
+
+
+.home-featured-heading h2 {
+    margin-bottom: 0.25rem;
+}
+
+
+.home-view-all {
+    color: #222;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.home-view-all:hover {
+    color: #fe424d;
+}
+
+
+/* =========================
+   LISTING CARDS
+========================= */
+
+.home-listing {
+    display: block;
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+
+.home-listing-image {
+    height: 300px;
+
+    border-radius: 1rem;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: #f3f3f3;
+}
+
+
+.home-listing-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+
+.home-listing:hover .home-listing-image img {
+    transform: scale(1.04);
+}
+
+
+.home-listing-location {
+    position: absolute;
+
+    left: 1rem;
+    bottom: 1rem;
+
+    padding: 0.45rem 0.75rem;
+
+    border-radius: 999px;
+
+    background: rgba(0,0,0,0.65);
+
+    color: white;
+
+    font-size: 0.75rem;
+}
+
+
+.home-listing-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding: 0.9rem 0.15rem;
+}
+
+
+.home-listing-info h3 {
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    margin: 0;
+}
+
+
+.home-listing-info p {
+    color: #777;
+
+    font-size: 0.85rem;
+
+    margin: 0.25rem 0 0;
+}
+
+
+.home-rating {
+    font-size: 0.85rem;
+
+    white-space: nowrap;
+}
+
+
+.home-rating i {
+    font-size: 0.75rem;
+}
+
+
+/* =========================
+   PLANNER
+========================= */
+
+.home-planner {
+    max-width: 1200px;
+
+    margin: 0 auto 6rem;
+
+    padding: 4rem;
+
+    border-radius: 1.5rem;
+
+    background: #f7f7f7;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+}
+
+
+.home-planner-text {
+    max-width: 680px;
+}
+
+
+.home-planner h2 {
+    margin-bottom: 0.9rem;
+}
+
+
+.home-planner-text > span {
+    display: block;
+
+    color: #666;
+
+    line-height: 1.7;
+
+    max-width: 650px;
+}
+
+
+.home-planner-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.6rem;
+
+    margin-top: 1.2rem;
+
+    padding: 0.85rem 1.3rem;
+
+    border-radius: 0.7rem;
+
+    background: #222;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+
+.home-planner-btn:hover {
+    background: #fe424d;
+
+    color: white;
+}
+
+
+.home-planner-icon {
+    padding-right: 3rem;
+
+    font-size: 8rem;
+
+    color: #e5e5e5;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .home-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-planner {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        min-height: 600px;
+
+        padding: 4rem 1rem;
+    }
+
+
+    .home-hero h1 {
+        font-size: 3.2rem;
+    }
+
+
+    .home-search {
+        border-radius: 1rem;
+    }
+
+
+    .home-search button {
+        padding: 0.75rem 1rem;
+    }
+
+
+    .home-hero-buttons {
+        flex-direction: column;
+    }
+
+
+    .home-btn {
+        justify-content: center;
+
+        width: 100%;
+    }
+
+
+    .home-steps {
+        grid-template-columns: 1fr;
+    }
+
+
+    .home-featured-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .home-planner {
+        padding: 2rem;
+
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+
+    .home-planner-icon {
+        display: none;
+    }
+
+}
+
+</style>

@@ -1,0 +1,100 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <h2 class="mb-4">
+                Add to Your Trip 🧳
+            </h2>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    <h4>
+                        <%= listing.title %>
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        📍 <%= listing.location %>, <%= listing.country %>
+                    </p>
+
+                </div>
+            </div>
+
+            <p>
+                Add <strong><%= listing.title %></strong>
+                to <strong><%= trip.title %></strong>
+            </p>
+
+            <form
+                action="/trips/<%= trip._id %>/itinerary"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="activity[activity]"
+                    value="<%= listing.title %>"
+                >
+
+                <input
+                    type="hidden"
+                    name="activity[location]"
+                    value="<%= listing.location %>"
+                >
+
+                <div class="mb-4">
+
+                    <label for="day" class="form-label">
+                        Which day?
+                    </label>
+
+                    <input
+                        type="number"
+                        id="day"
+                        name="activity[day]"
+                        class="form-control"
+                        min="1"
+                        value="1"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label for="notes" class="form-label">
+                        Notes
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="activity[notes]"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Add any notes..."
+                    ></textarea>
+
+                </div>
+
+                <button class="btn btn-dark">
+                    Add to Itinerary ✨
+                </button>
+
+                <a
+                    href="/trips/<%= trip._id %>"
+                    class="btn btn-outline-secondary ms-2"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
